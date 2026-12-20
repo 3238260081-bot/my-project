@@ -1,0 +1,2841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>医保有数｜8300万“消失”背后：我们的医保安全网变小了吗？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 山石灰 · 温润大地色数据新闻杂志调色板 */
+      --background: #f4f2ec;
+      --surface-container-low: #fcfbf8;
+      --surface-container: #eae6dc;
+      --surface-container-high: #ded9cc;
+
+      /* 墨色与中性灰 */
+      --on-surface: #1b1c1e;
+      --on-surface-variant: #57585c;
+
+      /* 结构线 */
+      --outline: #1b1c1e;
+      --outline-variant: #d4cfc2;
+
+      /* 主题强调色 */
+      --primary: #1b1c1e;
+      --on-primary: #fcfbf8;
+      --primary-container: #e3aa2b;
+      --on-primary-container: #1b1c1e;
+      --secondary: #1f4e5f;
+      --tertiary: #9e3d2b;
+      --positive: #2b6e52;
+      --warning: #8f5c0a;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --focus: #1f4e5f;
+
+      /* 透明叠加语义色 */
+      --tint-secondary: color-mix(in srgb, var(--secondary) 11%, var(--surface-container-low));
+      --tint-tertiary: color-mix(in srgb, var(--tertiary) 10%, var(--surface-container-low));
+      --tint-positive: color-mix(in srgb, var(--positive) 10%, var(--surface-container-low));
+      --tint-warning: color-mix(in srgb, var(--warning) 12%, var(--surface-container-low));
+      --tint-gold: color-mix(in srgb, var(--primary-container) 22%, var(--surface-container-low));
+
+      /* 数据图表系列色 */
+      --data-1: #1f4e5f;
+      --data-2: #9e3d2b;
+      --data-3: #2b6e52;
+      --data-4: #c68617;
+      --data-context: #b8b2a4;
+
+      /* 字体 */
+      --font-headline: 'Noto Serif SC', Georgia, serif;
+      --font-body: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', 'Noto Sans SC', monospace;
+
+      /* 字阶 */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* 圆角与线框 */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-pill: 999px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --shadow-soft: 0 8px 24px color-mix(in srgb, var(--on-surface) 6%, transparent);
+
+      /* 间距系统 */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* 动效 */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 480ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* 顶部细阅读进度条 */
+    .reading-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: color-mix(in srgb, var(--outline-variant) 55%, transparent);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .reading-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--secondary), var(--tertiary));
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* 页面容器 */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+    }
+
+    .page-shell * {
+      min-width: 0;
+    }
+
+    /* 杂志刊头 */
+    .masthead {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--section-rule);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      letter-spacing: 0.04em;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .chapter-jump {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .chapter-jump:hover {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.18;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+      letter-spacing: -0.015em;
+    }
+
+    .hero-standfirst {
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--secondary);
+      max-width: 58ch;
+      margin: 0 0 var(--space-xl);
+      line-height: 1.55;
+    }
+
+    /* 屏一：悬念弹幕气泡流 */
+    .danmu-stage {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .danmu-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .danmu-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .danmu-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-pill);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .danmu-bubble:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+      background: var(--tint-secondary);
+    }
+
+    .danmu-bubble.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .danmu-response {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* 8300万手绘圈注视觉锚点 */
+    .headline-stat-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      margin-bottom: var(--space-xl);
+      text-align: center;
+    }
+
+    .stat-question {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1rem + 1.2vw, 1.85rem);
+      font-weight: 600;
+      line-height: 1.5;
+      margin: 0 0 var(--space-md);
+    }
+
+    .circled-figure {
+      position: relative;
+      display: inline-block;
+      padding: 0.1em 0.45em;
+      color: var(--tertiary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .circled-svg {
+      position: absolute;
+      inset: -12% -6%;
+      width: 112%;
+      height: 124%;
+      pointer-events: none;
+    }
+
+    .circled-path {
+      fill: none;
+      stroke: var(--tertiary);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 0;
+    }
+
+    .stat-verdict-stamp {
+      display: inline-block;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--tint-tertiary);
+      border: 1.5px solid var(--tertiary);
+      border-radius: var(--rounded);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
+    }
+
+    /* 屏一：三数字账单气泡卡 + 弹出详情 */
+    .bill-trio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .bill-bubble-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      width: 100%;
+      min-height: 132px;
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .bill-bubble-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .bill-bubble-btn.is-active {
+      background: var(--tint-secondary);
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+
+    .bill-num {
+      font-family: var(--font-label);
+      font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.15;
+      margin: var(--space-xs) 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bill-bubble-btn[data-case="24w"].is-active .bill-num {
+      color: var(--positive);
+    }
+
+    .bill-bubble-btn[data-case="47w"].is-active .bill-num {
+      color: var(--tertiary);
+    }
+
+    .bill-brief {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .bill-detail-drawer {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    /* WHO 3D 覆盖立方体模块 */
+    .cube-section {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .cube-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .cube-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .cube-svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .cube-face {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .cube-face:hover {
+      opacity: 0.92;
+    }
+
+    .cube-face-top { fill: var(--secondary); }
+    .cube-face-left { fill: var(--positive); }
+    .cube-face-right { fill: var(--tertiary); }
+    .cube-ideal-wire {
+      fill: none;
+      stroke: var(--on-surface-variant);
+      stroke-width: 1.5;
+      stroke-dasharray: 5 4;
+    }
+    .cube-ideal-fill {
+      fill: color-mix(in srgb, var(--surface-container-high) 35%, transparent);
+    }
+
+    .cube-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: center;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .pill-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .cube-readout {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .cube-dim-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* 章节容器与节奏 */
+    .chapter-section {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--section-rule);
+    }
+
+    .chapter-header {
+      margin-bottom: var(--space-xl);
+    }
+
+    .chapter-index {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--tint-secondary);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm);
+    }
+
+    .chapter-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .prose-col {
+      max-width: 65ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+    }
+
+    /* 划词高亮文本 */
+    .hl-mark {
+      background: var(--tint-gold);
+      border-bottom: 2px solid var(--primary-container);
+      padding: 0 0.2em;
+      border-radius: 2px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .hl-mark:hover, .hl-mark.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* 两栏人物与交互票据卡 */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-bottom: var(--space-xl);
+    }
+
+    .story-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .story-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+
+    .story-title {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-md);
+    }
+
+    /* 20元挂号单票据组件 */
+    .receipt-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .receipt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px dashed var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .receipt-amt {
+      font-family: var(--font-label);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .receipt-split-bar {
+      display: flex;
+      height: 22px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container);
+      margin: var(--space-md) 0;
+    }
+
+    .receipt-seg-fund {
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .receipt-seg-self {
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .receipt-rows {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+    }
+
+    .receipt-note {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-md);
+      line-height: 1.55;
+    }
+
+    /* 8300万三股流向卡片 */
+    .flow-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .flow-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .flow-card:hover {
+      transform: translateY(-2px);
+      background: var(--tint-secondary);
+    }
+
+    .flow-card.is-open {
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+      background: var(--surface-container-low);
+    }
+
+    .flow-num {
+      font-family: var(--font-label);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .flow-detail {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* 图表容器卡 */
+    .chart-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .chart-canvas {
+      width: 100%;
+      min-height: 360px;
+      height: 380px;
+    }
+
+    .chart-takeaway {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    .chart-source {
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* 待遇构成四类点击卡 */
+    .mix-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .mix-card-btn {
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mix-card-btn:hover, .mix-card-btn.is-active {
+      background: var(--tint-secondary);
+      border-color: var(--secondary);
+    }
+
+    .mix-pct {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* 目录三关 + 双通道流程 */
+    .step-pipeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .step-pipeline-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .pipe-node {
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .pipe-node:hover {
+      transform: translateY(-2px);
+    }
+
+    .pipe-node.is-active {
+      background: var(--tint-positive);
+      border-color: var(--positive);
+      box-shadow: inset 0 0 0 1px var(--positive);
+    }
+
+    .pipe-readout {
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-left: 3px solid var(--positive);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-xl);
+    }
+
+    /* 达格列净药价拖动计算器 */
+    .calc-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .slider-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .calc-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-tile {
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+
+    .metric-tile .val {
+      font-family: var(--font-label);
+      font-size: 1.55rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    /* 屏四：畅畅 47.78万 3D 积木堆叠拆解器 */
+    .blocks-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .blocks-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .iso-stack-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 360px;
+      padding: var(--space-lg) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      position: relative;
+    }
+
+    .iso-column {
+      width: 180px;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 4px;
+      perspective: 700px;
+    }
+
+    .iso-block {
+      position: relative;
+      width: 100%;
+      border-radius: 3px;
+      transition: height var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-sm);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 6px -4px 0 color-mix(in srgb, var(--on-surface) 18%, transparent);
+      transform: skewY(-4deg);
+    }
+
+    .iso-block-basic { background: var(--secondary); }
+    .iso-block-serious { background: var(--positive); }
+    .iso-block-aid { background: var(--warning); }
+    .iso-block-self { background: var(--tertiary); }
+
+    .ledger-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      font-size: 0.94rem;
+    }
+
+    .ledger-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: var(--space-sm);
+    }
+
+    /* 深圳生育医保零自付对比卡 */
+    .birth-compare-card {
+      background: var(--tint-positive);
+      border: 1px solid color-mix(in srgb, var(--positive) 35%, var(--outline-variant));
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    /* 66% 政策口径拆解板 */
+    .caliber-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .caliber-hero-btn {
+      display: inline-flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--tint-tertiary);
+      border: 1.5px solid var(--tertiary);
+      border-radius: var(--rounded);
+      color: var(--tertiary);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: 2.2rem;
+      font-weight: 600;
+      min-height: 44px;
+    }
+
+    .caliber-factors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    /* 屏五：三维编织医保安全防护网核验卡 */
+    .weave-card {
+      background: var(--surface-container-low);
+      border: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .weave-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .check-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .check-item-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .check-item-btn.is-checked {
+      background: var(--tint-positive);
+      border-color: var(--positive);
+    }
+
+    .check-box-mark {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      background: var(--surface-container-low);
+      font-weight: 700;
+      color: var(--on-primary);
+    }
+
+    .check-item-btn.is-checked .check-box-mark {
+      background: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .weave-visual-stage {
+      position: relative;
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .weave-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+    }
+
+    .strand {
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      opacity: 0.16;
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+      transition: stroke-dashoffset 600ms var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .strand.is-woven {
+      opacity: 0.95;
+      stroke-dashoffset: 0;
+    }
+
+    .strand-breadth { stroke: var(--secondary); }
+    .strand-depth { stroke: var(--positive); }
+    .strand-height { stroke: var(--tertiary); }
+
+    .seal-badge {
+      margin-top: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border: 2px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      border-radius: var(--rounded);
+      opacity: 0;
+      transform: scale(1.18) rotate(-3deg);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .seal-badge.is-stamped {
+      opacity: 1;
+      transform: scale(1) rotate(-2deg);
+    }
+
+    /* 数据来源 */
+    .sources-section {
+      padding-top: var(--space-xl);
+    }
+
+    .sources-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-sm) var(--space-lg);
+      padding: 0;
+      margin: var(--space-md) 0 0;
+      list-style: none;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .sources-list li {
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* 渐显动画 */
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 响应式断点 */
+    @media (max-width: 860px) {
+      .cube-grid,
+      .split-grid,
+      .calc-grid,
+      .blocks-layout,
+      .weave-layout,
+      .bill-detail-drawer {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-trio,
+      .bill-trio-grid,
+      .step-pipeline,
+      .step-pipeline-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .mix-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+
+      .chart-canvas {
+        min-height: 310px;
+        height: 320px;
+      }
+
+      .mix-cards,
+      .calc-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-fill" id="reading-progress-fill"></div>
+  </div>
+
+  <div class="page-shell">
+    <!-- 屏一：引子 -->
+    <header class="masthead" id="top">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">医保有数</span>
+          <span class="dossier-meta">2018—2025 八年全周期数据核查</span>
+        </div>
+        <nav class="chapter-nav" aria-label="章节跳转">
+          <a class="chapter-jump" href="#sec-breadth">01 广度核查</a>
+          <a class="chapter-jump" href="#sec-depth">02 深度核查</a>
+          <a class="chapter-jump" href="#sec-height">03 高度核查</a>
+          <a class="chapter-jump" href="#sec-weave">三维核验</a>
+        </nav>
+      </div>
+
+      <h1 class="hero-title">8300万“消失”背后：我们的医保安全网变小了吗？</h1>
+      <p class="hero-standfirst">从参保人数到看病账单，沿着覆盖广度、目录深度与风险高度三重核查，重新审视2018至2025年的基本医保图景。</p>
+
+      <!-- 悬念弹幕气泡流 -->
+      <div class="danmu-stage">
+        <div class="danmu-header">
+          <span class="section-kicker">公共关切与疑虑 · 选点任意一条查看核查入口</span>
+          <span class="dossier-meta" id="danmu-route-tag">已定位至核心问题</span>
+        </div>
+        <div class="danmu-cloud" role="group" aria-label="公共疑问气泡">
+          <button type="button" class="danmu-bubble is-active" onclick="selectDanmu('breadth', this)">“居民医保连续七年少了8300万，是不是大批人退保了？”</button>
+          <button type="button" class="danmu-bubble" onclick="selectDanmu('breadth', this)">“在老家买的新农合，跨省打工看门诊到底能不能直接用？”</button>
+          <button type="button" class="danmu-bubble" onclick="selectDanmu('depth', this)">“好药写进了医保目录，去医院开药却缺货怎么办？”</button>
+          <button type="button" class="danmu-bubble" onclick="selectDanmu('height', this)">“听说住院报销比例66%，是不是自己只要掏34%？”</button>
+          <button type="button" class="danmu-bubble" onclick="selectDanmu('height', this)">“真碰上几十万的大病，基本医保扛得住吗？”</button>
+        </div>
+        <div class="danmu-response" id="danmu-response">
+          <span id="danmu-answer-text">居民医保单项人数下降，不能直接等同于同等数量的人失去了基本医疗保障——先把居民医保、职工医保与全国人口放到同一张坐标里比较。</span>
+          <a class="chapter-jump" id="danmu-anchor-link" href="#sec-breadth">前往第一重核查：广度</a>
+        </div>
+      </div>
+
+      <!-- 8300万圈注核心锚点 -->
+      <div class="headline-stat-box reveal-block">
+        <p class="stat-question">
+          2019年至2025年，居民医保参保人数连续7年下降、
+          <span class="circled-figure">
+            累计减少约8300万人
+            <svg class="circled-svg" viewBox="0 0 260 66" preserveAspectRatio="none" aria-hidden="true">
+              <path class="circled-path" d="M 14 36 C 10 12, 85 5, 136 7 C 206 9, 252 17, 248 36 C 244 55, 184 61, 126 60 C 56 59, 6 50, 18 28"></path>
+            </svg>
+          </span>
+          ？
+        </p>
+        <div class="stat-verdict-stamp">人数减少 8300 万人 ≠ 8300 万人失去了医保</div>
+      </div>
+
+      <!-- 三个体量反差的账单数字 -->
+      <div class="bill-trio-grid" role="tablist" aria-label="三份真实看病账单">
+        <button type="button" class="bill-bubble-btn is-active" data-case="20y" onclick="selectHeroBill('20y', this)">
+          <span class="section-kicker">北京 · 社区医院门诊</span>
+          <span class="bill-num">20元</span>
+          <p class="bill-brief">外卖骑手李岩的一张普通门诊挂号单</p>
+        </button>
+        <button type="button" class="bill-bubble-btn" data-case="24w" onclick="selectHeroBill('24w', this)">
+          <span class="section-kicker">新疆阿图什 · 全年治疗</span>
+          <span class="bill-num">近24万元</span>
+          <p class="bill-brief">白血病患者艾力江一年的住院与特药支出</p>
+        </button>
+        <button type="button" class="bill-bubble-btn" data-case="47w" onclick="selectHeroBill('47w', this)">
+          <span class="section-kicker">云南 · 两年累计医疗费</span>
+          <span class="bill-num">47.78万元</span>
+          <p class="bill-brief">脊髓性肌萎缩症患儿畅畅的两年医疗账单</p>
+        </button>
+      </div>
+
+      <div class="bill-detail-drawer" id="hero-bill-drawer">
+        <div>
+          <div class="story-meta" id="hero-bill-meta">个案一 · 参保身份转换后的第一张诊查单</div>
+          <h3 class="story-title" id="hero-bill-title">20元挂号费：19元基金支付 + 1元个人账户扣除</h3>
+          <p id="hero-bill-desc" style="margin: 0;">37岁的外卖骑手李岩此前跑了十年外卖，老家的新农合未办跨省备案，在北京看病长期自费。2025年4月入职参加北京职工社保后，他在社区医院挂号20元，个人账户仅扣1元，另买药7.78元。它们不在一个金额量级，却都在回答同一件事：看病的钱，最后由谁来出。</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: var(--space-sm); align-items: flex-start;">
+          <div class="metric-tile" style="width: 100%;">
+            <div class="section-kicker" id="hero-bill-stat-label">医保定额支付</div>
+            <div class="val" id="hero-bill-stat-val" style="color: var(--secondary);">19.00元</div>
+          </div>
+          <a class="pill-btn" id="hero-bill-jump" href="#sec-breadth">查看账单拆解与广度核查</a>
+        </div>
+      </div>
+
+      <!-- WHO 全民健康覆盖立方体 3D 轴测图 -->
+      <section class="cube-section reveal-block" aria-labelledby="cube-heading">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title" id="cube-heading">世卫组织（WHO）全民健康覆盖三维坐标</h2>
+            <p class="chart-sub">外层虚线框为 100% 理想覆盖状态 · 内层实色立方体为现实保障结构（点击轴面切换核查视角）</p>
+          </div>
+          <div class="cube-controls">
+            <button type="button" class="pill-btn is-active" onclick="setCubeDimension('breadth', this)">01 广度 · 覆盖谁</button>
+            <button type="button" class="pill-btn" onclick="setCubeDimension('depth', this)">02 深度 · 含什么</button>
+            <button type="button" class="pill-btn" onclick="setCubeDimension('height', this)">03 高度 · 担多少</button>
+          </div>
+        </div>
+
+        <div class="cube-grid">
+          <div class="cube-stage">
+            <svg class="cube-svg" viewBox="0 0 380 310" role="img" aria-label="WHO全民健康覆盖3D立方体轴测图">
+              <!-- 外层虚线理想立方体 -->
+              <polygon class="cube-ideal-fill" points="190,26 322,92 190,158 58,92"></polygon>
+              <polygon class="cube-ideal-wire" points="190,26 322,92 322,226 190,292 58,226 58,92"></polygon>
+              <polyline class="cube-ideal-wire" points="58,92 190,158 322,92"></polyline>
+              <line class="cube-ideal-wire" x1="190" y1="158" x2="190" y2="292"></line>
+
+              <!-- 实色现实保障立方体 -->
+              <polygon id="cube-top" class="cube-face cube-face-top" points="190,72 288,121 190,170 92,121" onclick="setCubeDimension('breadth', null)"></polygon>
+              <polygon id="cube-left" class="cube-face cube-face-left" points="92,121 190,170 190,266 92,217" onclick="setCubeDimension('depth', null)"></polygon>
+              <polygon id="cube-right" class="cube-face cube-face-right" points="190,170 288,121 288,217 190,266" onclick="setCubeDimension('height', null)"></polygon>
+
+              <!-- 轴线描边 -->
+              <polyline fill="none" style="stroke: var(--surface-container-low);" stroke-width="1.5" points="92,121 190,170 288,121"></polyline>
+              <line style="stroke: var(--surface-container-low);" stroke-width="1.5" x1="190" y1="170" x2="190" y2="266"></line>
+
+              <!-- 轴面文字标注 -->
+              <text x="190" y="125" text-anchor="middle" style="fill: var(--surface-container-low);" font-size="13" font-weight="700" pointer-events="none">01 广度 · 人口覆盖</text>
+              <text x="140" y="198" text-anchor="middle" style="fill: var(--surface-container-low);" font-size="13" font-weight="700" pointer-events="none">02 深度</text>
+              <text x="140" y="216" text-anchor="middle" style="fill: var(--surface-container-low);" font-size="11" pointer-events="none">目录与服务</text>
+              <text x="240" y="198" text-anchor="middle" style="fill: var(--surface-container-low);" font-size="13" font-weight="700" pointer-events="none">03 高度</text>
+              <text x="240" y="216" text-anchor="middle" style="fill: var(--surface-container-low);" font-size="11" pointer-events="none">费用风险分担</text>
+
+              <!-- 理想边界注释 -->
+              <text x="295" y="64" style="fill: var(--on-surface-variant);" font-size="11">理想边界：100%全覆盖</text>
+            </svg>
+          </div>
+
+          <div class="cube-readout" id="cube-readout">
+            <span class="cube-dim-tag" id="cube-tag">维度 01 · 覆盖广度</span>
+            <h3 class="story-title" id="cube-title">谁仍被纳入基本医保体系？</h3>
+            <p id="cube-desc" style="margin: 0 0 var(--space-md);">居民医保参保人数连续7年减少8300万，但判断制度覆盖不能只盯单一险种。剔除重复参保数据、追踪居民转入职工医保的流动，并把基本医保总盘子放在全国人口背景中，才能看清保障人数的真实水位。</p>
+            <div class="receipt-row" style="background: var(--surface-container-low);">
+              <span>关键核查指标</span>
+              <strong id="cube-metric">2025年基本医保总参保 13.31亿人</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <!-- 屏二：01 广度核查 -->
+      <section class="chapter-section" id="sec-breadth">
+        <div class="chapter-header reveal-block">
+          <span class="chapter-index">01 · 广度核查</span>
+          <h2 class="chapter-title">居民医保人数少了，基本医保总盘子也在缩吗？</h2>
+          <p class="chapter-lede">人口变化只解释了一小部分背景。把20元挂号单背后的身份流转、清理重复参保与职工医保扩面合在一起看，结构调整才完整浮现。</p>
+        </div>
+
+        <!-- 李岩 20元挂号单划词高亮 + 交互拆解 -->
+        <div class="split-grid reveal-block">
+          <article class="story-card">
+            <div class="story-meta">个案落点 · 北京社区医院 · 2026年8月</div>
+            <h3 class="story-title">一张20元的挂号单，记录了一次参保身份转换</h3>
+            <p>2026年8月，37岁的外卖骑手李岩感冒走进北京社区医院。他当次就诊<span class="hl-mark is-active" data-receipt="reg" onclick="highlightReceiptPart('reg', this)">挂号花了20元</span>，另外买药花了7.78元，两天后便康复了。</p>
+            <p>在2025年3月入职京东前，李岩已在老家和北京之间跑了十年外卖。那十年里，他每年在老家花<span class="hl-mark" data-receipt="old" onclick="highlightReceiptPart('old', this)">400元购买城乡居民医保（原新农合）</span>，但由于未办理跨省异地就医备案，他在北京日常门诊、购药长期只能自费承担。</p>
+            <p>2025年4月，他首次在北京参加职工社保。李岩说：“北漂这么多年，感觉一下子真正融入了这座城市。”个人参保身份从居民医保转入职工医保，居民医保名册上少了一个人，但他并没有离开基本医保体系。</p>
+            <div id="hl-explain-box" class="chart-takeaway" style="margin-top: var(--space-md);">
+              <strong>划词解析：</strong>普通门诊诊查费20元中，医保基金定额支付19元，个人账户仅扣除1元；且该19元不累计计入职工医保1800元门急诊起付线。
+            </div>
+          </article>
+
+          <div class="receipt-card" aria-live="polite">
+            <div class="receipt-top">
+              <div>
+                <div class="section-kicker">北京市一级及基层定点机构</div>
+                <strong style="font-size: 1.05rem;">普通门诊诊查费结算拆解</strong>
+              </div>
+              <span class="receipt-amt" id="receipt-total-label">¥20.00</span>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-sm);">
+              <button type="button" class="pill-btn is-active" id="btn-receipt-now" onclick="setReceiptMode('now')">2026年8月 · 北京职工医保</button>
+              <button type="button" class="pill-btn" id="btn-receipt-before" onclick="setReceiptMode('before')">2025年3月前 · 老家未备案</button>
+            </div>
+
+            <div class="receipt-split-bar" aria-hidden="true">
+              <div class="receipt-seg-fund" id="receipt-bar-fund" style="width: 95%;"></div>
+              <div class="receipt-seg-self" id="receipt-bar-self" style="width: 5%;"></div>
+            </div>
+
+            <div class="receipt-rows">
+              <div class="receipt-row">
+                <span>医保基金定额支付</span>
+                <strong id="receipt-fund-val" style="color: var(--secondary); font-family: var(--font-label);">¥19.00（占 95%）</strong>
+              </div>
+              <div class="receipt-row">
+                <span>医保个人账户 / 现金自付</span>
+                <strong id="receipt-self-val" style="color: var(--tertiary); font-family: var(--font-label);">¥1.00（占 5%）</strong>
+              </div>
+              <div class="receipt-row">
+                <span>是否计入职工门急诊 1800 元起付线</span>
+                <strong id="receipt-deduct-val" style="font-family: var(--font-label);">不累计计入 · 不占额度</strong>
+              </div>
+            </div>
+
+            <p class="receipt-note" id="receipt-policy-note">
+              政策口径说明：2026年7月北京将原医事服务费调整为门诊诊查费，一级及基层定点机构普通门诊诊查费标准为20元/次，医保基金定额支付19元/次，剩余1元由个人自付，且19元不累计计入职工医保1800元门急诊起付线。个案仅说明李岩一次就医经历，不代表所有参保人的统一报销比例。
+            </p>
+          </div>
+        </div>
+
+        <!-- 8300万三股流向卡片 -->
+        <div class="prose-col reveal-block">
+          <p>李岩的经历说明，统计曲线上的减少有时来自参保身份迁移。结合2026年11月5日国家医保局媒体解读会与统计口径核查，居民医保减少的约8300万人主要流向以下三股通道：</p>
+        </div>
+
+        <div class="flow-trio reveal-block">
+          <button type="button" class="flow-card is-open" onclick="toggleFlowCard(this)">
+            <span class="section-kicker">流向一 · 统计口径清理</span>
+            <div class="flow-num">约 2500万人</div>
+            <strong>剔除重复参保等无效数据</strong>
+            <div class="flow-detail">2019—2024年，全国统一医保信息平台实现跨省联网比对后，从居民医保统计口径中清退了省际重复参保、重户及未及时注销等无效数据约2500万人。</div>
+          </button>
+
+          <button type="button" class="flow-card is-open" onclick="toggleFlowCard(this)">
+            <span class="section-kicker">流向二 · 就业身份转换</span>
+            <div class="flow-num">转入净增 6000万</div>
+            <strong>居民医保转入职工医保</strong>
+            <div class="flow-detail">伴随城镇化就业与灵活就业参保扩面，大批参保人从居民医保转入保障水平更高的职工医保。2018—2025年职工医保累计增约7175万人，其中居民转职工等结构性净增约6000万人。</div>
+          </button>
+
+          <button type="button" class="flow-card is-open" onclick="toggleFlowCard(this)">
+            <span class="section-kicker">流向三 · 人口总量背景</span>
+            <div class="flow-num">累计减少 771万人</div>
+            <strong>全国人口2021年达峰后回落</strong>
+            <div class="flow-detail">全国人口总量在2021年达到峰值（14.126亿人）后转入负增长，截至2025年末累计减少771万人，构成了参保基数微调的宏观人口背景。</div>
+          </button>
+        </div>
+
+        <!-- 图1：2018-2025 全国人口 vs 居民医保参保人数变化率双线图 -->
+        <div class="chart-panel reveal-block">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">图1｜人口减少能解释居民医保“七连降”吗？（2018—2025）</h3>
+              <p class="chart-sub">以2018年（新农合合并完成统一口径基期）为基准 0% · 累计变化率（%）</p>
+            </div>
+            <div class="chart-controls">
+              <button type="button" class="pill-btn is-active" onclick="updateChart1Mode('both', this)">双线对比</button>
+              <button type="button" class="pill-btn" onclick="updateChart1Mode('pop', this)">仅看全国人口</button>
+              <button type="button" class="pill-btn" onclick="updateChart1Mode('res', this)">仅看居民医保</button>
+            </div>
+          </div>
+          <div id="chart-1" class="chart-canvas" role="img" aria-label="2018至2025年全国人口与居民医保参保人数累计变化率折线图"></div>
+          <div class="chart-takeaway" id="chart-1-takeaway">
+            <strong>核查结论：</strong>到2025年，全国人口总量仍比2018年高出 <strong>+0.68%</strong>（2021年达峰后减少771万人），而居民医保参保人数相对2018年下降 <strong>-8.33%</strong>，两条线拉开 <strong>9.01个百分点</strong> 的剪刀差——说明人口数量变化不足以解释居民医保的降幅。
+          </div>
+          <div class="chart-source">来源：国家统计局年度人口数据；国家医疗保障局《2018—2025年全国医疗保障事业发展统计公报》（注：2018年为整合城镇居民医保与新农合后的统一基期）。</div>
+        </div>
+
+        <!-- 图2：2018-2025 基本医保参保结构图 -->
+        <div class="chart-panel reveal-block">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">图2｜打开参保结构：居民在降，职工在升，总盘子基本稳定（2018—2025）</h3>
+              <p class="chart-sub">单位：万人 · 完整覆盖 2018—2025 连续 8 个年份</p>
+            </div>
+            <div class="chart-controls">
+              <button type="button" class="pill-btn is-active" onclick="updateChart2Mode('all', this)">基本医保总量结构</button>
+              <button type="button" class="pill-btn" onclick="updateChart2Mode('worker', this)">职工医保增量</button>
+              <button type="button" class="pill-btn" onclick="updateChart2Mode('resident', this)">居民医保走势</button>
+            </div>
+          </div>
+          <div id="chart-2" class="chart-canvas" role="img" aria-label="2018至2025年基本医保、职工医保与居民医保参保人数结构图"></div>
+          <div class="chart-takeaway" id="chart-2-takeaway">
+            <strong>结构读数：</strong>2025年全国基本医保参保总数为 <strong>133,069.39万人</strong>，比2018年的134,459万人仅减少约1390万人（降幅约 <strong>1.0%</strong>）。其中职工医保从31,681万人增至 <strong>38,856.12万人</strong>（增加约7175万人，占总参保人数的 <strong>29.2%</strong>），与居民医保的9.42亿人共同稳住了制度总盘。
+          </div>
+          <div class="chart-source">来源：国家医疗保障局《2018—2025年全国医疗保障事业发展统计公报》（2018年完成新农合与城镇居民医保整合建账）。</div>
+        </div>
+      </section>
+
+      <!-- 屏三：02 深度核查 -->
+      <section class="chapter-section" id="sec-depth">
+        <div class="chapter-header reveal-block">
+          <span class="chapter-index">02 · 深度核查</span>
+          <h2 class="chapter-title">医保目录里的药，我们能用上多少？</h2>
+          <p class="chapter-lede">留在保障体系里的人，实际使用了多少医疗服务？药品写进目录之后，患者在医院或药店又是否真的拿得到？</p>
+        </div>
+
+        <!-- 艾力江白血病案例 -->
+        <div class="story-card reveal-block" style="border-left-color: var(--positive); margin-bottom: var(--space-xl);">
+          <div class="story-meta" style="color: var(--positive);">个案落点 · 新疆阿图什市阿扎克乡麦依村</div>
+          <h3 class="story-title">一年近24万元的白血病治疗费：特药进目录改变了一个农家</h3>
+          <p style="margin: 0 0 var(--space-sm);">56岁的艾力江·米曼靠务农维持一家生计。确诊白血病后，医生询问是否参保，他坚定地回答：“我怎么会没买，我每年都在按时缴纳城乡居民医疗保险。”</p>
+          <p style="margin: 0;">他治疗所需的<strong>泽布替尼胶囊</strong>已通过国家医保谈判纳入目录。治疗一年，住院、门诊和特药费用合计接近 <strong>24万元</strong>，医保报销接近 <strong>21万元</strong>，个人自付 <strong>不到3万元</strong>。但个案顺利不代表全貌，还需核查全国待遇使用人次与目录可及路径。</p>
+        </div>
+
+        <!-- 图3：2018-2025 参保人数 vs 享受待遇人次 -->
+        <div class="chart-panel reveal-block">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">图3｜参保人数缓降，居民医保享受待遇人次却翻了一倍多（2018—2025）</h3>
+              <p class="chart-sub">单位：亿人（左轴） vs 亿人次（右轴） · 覆盖 2018—2025 全部 8 年</p>
+            </div>
+            <div class="chart-controls">
+              <button type="button" class="pill-btn is-active" onclick="updateChart3Mode('both', this)">双指标对照</button>
+              <button type="button" class="pill-btn" onclick="updateChart3Mode('visits', this)">聚焦待遇人次</button>
+            </div>
+          </div>
+          <div id="chart-3" class="chart-canvas" role="img" aria-label="2018至2025年居民医保参保人数与享受待遇人次对比图"></div>
+          <div class="chart-takeaway">
+            <strong>口径说明：</strong>“享受待遇人次”不同于“享受待遇人数”，一人一年多次门诊或住院会累计多次记录。2018—2025年，居民医保参保人数从10.28亿降至9.42亿，但享受待遇人次却从16.20亿飙升至 <strong>32.68亿</strong>（2025年单年再增约2.33亿人次，增幅 <strong>+7.7%</strong>），保障网络正在被更高频地使用。
+          </div>
+          <div class="chart-source">来源：国家医疗保障局历年全国医疗保障事业发展统计公报（2018—2025）。</div>
+        </div>
+
+        <!-- 图4：2018-2025 待遇构成占比图 + 医保办发〔2023〕4号政策备考 -->
+        <div class="chart-panel reveal-block">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">图4｜待遇使用都花在了哪些场景？慢特病升至15%，药店购药单列（2018—2025）</h3>
+              <p class="chart-sub">各类型占居民医保享受待遇总人次比例（%） · 含 2023 年定点药店门诊统筹新政节点</p>
+            </div>
+          </div>
+          <div id="chart-4" class="chart-canvas" role="img" aria-label="2018至2025年居民医保待遇构成占比堆叠柱状图"></div>
+
+          <div class="mix-cards">
+            <button type="button" class="mix-card-btn is-active" onclick="focusMixCategory(0, this)">
+              <div class="section-kicker">普通门诊（2025）</div>
+              <div class="mix-pct">77.41%</div>
+              <div style="font-size: 0.82rem; color: var(--on-surface-variant);">仍占大头，较2019年82.95%有所回落</div>
+            </button>
+            <button type="button" class="mix-card-btn" onclick="focusMixCategory(1, this)">
+              <div class="section-kicker">门诊慢特病（2025）</div>
+              <div class="mix-pct">15.06%</div>
+              <div style="font-size: 0.82rem; color: var(--on-surface-variant);">较2019年9.22%显著提升，长期用药增多</div>
+            </button>
+            <button type="button" class="mix-card-btn" onclick="focusMixCategory(2, this)">
+              <div class="section-kicker">住院治疗（2025）</div>
+              <div class="mix-pct">6.00%</div>
+              <div style="font-size: 0.82rem; color: var(--on-surface-variant);">较2019年7.83%下降，门诊分流显现</div>
+            </button>
+            <button type="button" class="mix-card-btn" onclick="focusMixCategory(3, this)">
+              <div class="section-kicker">定点药店购药（2025）</div>
+              <div class="mix-pct">1.53%</div>
+              <div style="font-size: 0.82rem; color: var(--on-surface-variant);">2023年起随门诊统筹新政单列统计</div>
+            </button>
+          </div>
+
+          <div class="chart-takeaway" id="mix-policy-note">
+            <strong>政策备考（医保办发〔2023〕4号）：</strong>2023年2月国家医保局印发《关于进一步做好定点零售药店纳入门诊统筹管理的通知》（医保办发〔2023〕4号），推动定点零售药店有序纳入门诊统筹与结算体系。2023年起统计口径中新增并单列“定点药店购药”占比（2025年为1.53%），拓展了普通门诊与慢特病患者的院外取药通道。
+          </div>
+          <div class="chart-source">来源：国家医疗保障局《2018—2025年全国医疗保障事业发展统计公报》；医保办发〔2023〕4号文件。</div>
+        </div>
+
+        <!-- 目录扩容与三步门槛 -->
+        <div class="prose-col reveal-block">
+          <p>近年来，国家医保药品目录持续扩容更新：<strong>2024年版</strong>目录新增91种药品（含肿瘤用药26种、罕见病用药13种、慢性病用药15种），总数达 <strong>3159种</strong>；<strong>2025年版</strong>目录（2026年1月1日起实施）再新增114种（含1类创新药50种）、调出29种，总数达 <strong>3253种</strong>。但药品“写进目录”并不等同于“随时能拿到手”，还必须跨过三道现实关卡：</p>
+        </div>
+
+        <div class="step-pipeline reveal-block">
+          <button type="button" class="pipe-node is-active" onclick="selectDepthGate(0, this)">
+            <div class="section-kicker">第一关</div>
+            <strong>药品进入国家医保目录</strong>
+          </button>
+          <button type="button" class="pipe-node" onclick="selectDepthGate(1, this)">
+            <div class="section-kicker">第二关</div>
+            <strong>符合病种与支付限定条件</strong>
+          </button>
+          <button type="button" class="pipe-node" onclick="selectDepthGate(2, this)">
+            <div class="section-kicker">第三关</div>
+            <strong>医院或定点药店有药并能结算</strong>
+          </button>
+        </div>
+        <div class="pipe-readout reveal-block" id="depth-gate-readout">
+          <strong>第一步 · 药品进入目录：</strong>通过专家评审与国家医保谈判，药品进入3253种目录清单，确定医保支付标准。但目录外自费项目仍不纳入基本医保支付范围。
+        </div>
+
+        <!-- 双通道外购处方流转模拟（张女士案例） -->
+        <div class="chart-panel reveal-block">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">“双通道”处方流转推演：医院暂时缺药时，张女士如何当天取药？</h3>
+              <p class="chart-sub">依据《关于建立完善国家医保谈判药品“双通道”管理机制的指导意见》（医保发〔2021〕28号）</p>
+            </div>
+            <button type="button" class="pill-btn" onclick="advanceRxStep()">推进下一步流转</button>
+          </div>
+
+          <div class="step-pipeline step-pipeline-4">
+            <button type="button" class="pipe-node is-active" id="rx-node-0" onclick="setRxStep(0)">
+              <div class="section-kicker">节点 01</div>
+              <strong>医院开具处方</strong>
+            </button>
+            <button type="button" class="pipe-node" id="rx-node-1" onclick="setRxStep(1)">
+              <div class="section-kicker">节点 02</div>
+              <strong>院内暂未配备</strong>
+            </button>
+            <button type="button" class="pipe-node" id="rx-node-2" onclick="setRxStep(2)">
+              <div class="section-kicker">节点 03</div>
+              <strong>流转定点药店</strong>
+            </button>
+            <button type="button" class="pipe-node" id="rx-node-3" onclick="setRxStep(3)">
+              <div class="section-kicker">节点 04</div>
+              <strong>药店医保结算</strong>
+            </button>
+          </div>
+
+          <div class="pipe-readout" id="rx-readout" style="margin-bottom: 0;">
+            <strong>2021年11月30日 · 东莞东华医院：</strong>医生为张女士开具用于治疗2型糖尿病的<strong>达格列净片</strong>。该药已于 <strong>2019年11月</strong> 通过国家医保谈判正式进入国家医保目录。
+          </div>
+        </div>
+
+        <!-- 达格列净药价拖动计算器 -->
+        <div class="calc-panel reveal-block">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">达格列净（10mg）谈判前后价格对比测算</h3>
+              <p class="chart-sub">2019年11月国家医保谈判准入 · 拖动月度用量滑块或直接切换阶段</p>
+            </div>
+            <div class="chart-controls">
+              <button type="button" class="pill-btn" id="btn-price-pre" onclick="setDrugPhase('pre')">2019年11月前（谈判前）</button>
+              <button type="button" class="pill-btn is-active" id="btn-price-post" onclick="setDrugPhase('post')">2019年11月后（谈判后）</button>
+            </div>
+          </div>
+
+          <div class="calc-grid">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="pill-count-slider">模拟单月用药片数（10mg/片）</label>
+                <span id="pill-count-readout" style="font-family: var(--font-label); color: var(--secondary);">30 片 / 月</span>
+              </div>
+              <input type="range" id="pill-count-slider" min="1" max="30" value="30" oninput="updateDrugCalcFromSlider(this.value)">
+              <div class="slider-label-row" style="font-size: 0.85rem; color: var(--on-surface-variant);">
+                <label for="pill-count-input">精确输入片数（1–30）：</label>
+                <input type="number" id="pill-count-input" min="1" max="30" value="30" style="width: 76px; padding: var(--space-xs) var(--space-sm); border: var(--card-border); border-radius: var(--rounded);" oninput="updateDrugCalcFromNumber(this.value)">
+              </div>
+              <p class="receipt-note" style="margin-top: var(--space-xs);">
+                口径说明：经东莞“双通道”药店办理门诊特定病种医保报销后，张女士当月药费最终个人仅承担 <strong>29.72元</strong>。单片谈判降幅与个人月度最终自付属不同统计维度，不能直接用单片差价推算当月报销额。
+              </p>
+            </div>
+
+            <div class="calc-metrics">
+              <div class="metric-tile">
+                <div class="section-kicker" id="drug-unit-label">谈判后单片价格（降约73%）</div>
+                <div class="val" id="drug-unit-val" style="color: var(--positive);">4.36 元/片</div>
+                <div style="font-size: 0.82rem; color: var(--on-surface-variant);">谈判前为 16.30 元/片</div>
+              </div>
+              <div class="metric-tile">
+                <div class="section-kicker" id="drug-month-label">按 30 片计药品总价</div>
+                <div class="val" id="drug-month-val" style="color: var(--secondary);">130.80 元</div>
+                <div id="drug-save-val" style="font-size: 0.82rem; color: var(--positive);">较谈判前 489.00 元直省 358.20 元</div>
+              </div>
+              <div class="metric-tile" style="grid-column: 1 / -1; background: var(--tint-positive);">
+                <div class="section-kicker">张女士真实结算单 · 当月个人最终自付</div>
+                <div class="val" style="color: var(--positive);">29.72 元</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 屏四：03 高度核查 -->
+      <section class="chapter-section" id="sec-height">
+        <div class="chapter-header reveal-block">
+          <span class="chapter-index">03 · 高度核查</span>
+          <h2 class="chapter-title">报销之后，最后一笔账还要自己付多少？</h2>
+          <p class="chapter-lede">药能拿到、价格下降之后，真正的风险考验出现在大病账单落桌的时刻：医保基金撑起了多高的柱子，个人账户里还要掏出多少钱？</p>
+        </div>
+
+        <!-- 畅畅 47.78万 3D 积木堆叠拆解器 -->
+        <div class="blocks-stage reveal-block">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">一张 47.78 万元的两年账单：多层次保障如何叠出“7%个人自付”？</h3>
+              <p class="chart-sub">云南SMA患儿畅畅（诺西那生钠注射液经谈判由约70万元/针降至3.3万元/针，2022年1月10日用上第一针）</p>
+            </div>
+            <div class="chart-controls">
+              <button type="button" class="pill-btn" onclick="setChangYear('2022', this)">2022年（29.16万）</button>
+              <button type="button" class="pill-btn" onclick="setChangYear('2023', this)">2023年（18.62万）</button>
+              <button type="button" class="pill-btn is-active" onclick="setChangYear('total', this)">两年合计（47.78万）</button>
+            </div>
+          </div>
+
+          <div class="blocks-layout">
+            <div class="iso-stack-box">
+              <div style="font-family: var(--font-label); font-size: 0.85rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+                总费用：<strong id="chang-total-badge" style="color: var(--on-surface); font-size: 1.1rem;">47.78 万元</strong>
+              </div>
+              <div class="iso-column" aria-label="畅畅医疗费用多层次保障3D积木堆叠">
+                <div class="iso-block iso-block-basic" id="blk-basic" style="height: 112px;">
+                  <span>基本医保</span>
+                  <span id="blk-basic-txt">20.00万</span>
+                </div>
+                <div class="iso-block iso-block-serious" id="blk-serious" style="height: 126px;">
+                  <span>大病保险</span>
+                  <span id="blk-serious-txt">22.61万</span>
+                </div>
+                <div class="iso-block iso-block-aid" id="blk-aid" style="height: 22px;">
+                  <span>医疗救助</span>
+                  <span id="blk-aid-txt">1.79万</span>
+                </div>
+                <div class="iso-block iso-block-self" id="blk-self" style="height: 28px;">
+                  <span>个人支付</span>
+                  <span id="blk-self-txt">3.38万</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="ledger-list" id="chang-ledger">
+                <div class="ledger-row">
+                  <span><span class="ledger-dot" style="background: var(--secondary);"></span>城乡居民基本医保报销</span>
+                  <strong id="row-basic" style="font-family: var(--font-label);">20.00 万元</strong>
+                </div>
+                <div class="ledger-row">
+                  <span><span class="ledger-dot" style="background: var(--positive);"></span>大病保险二次报销</span>
+                  <strong id="row-serious" style="font-family: var(--font-label);">22.61 万元</strong>
+                </div>
+                <div class="ledger-row">
+                  <span><span class="ledger-dot" style="background: var(--warning);"></span>医疗救助托底报销</span>
+                  <strong id="row-aid" style="font-family: var(--font-label);">1.79 万元</strong>
+                </div>
+                <div class="ledger-row" style="background: var(--tint-tertiary);">
+                  <span><span class="ledger-dot" style="background: var(--tertiary);"></span>家庭个人最终自付（占比）</span>
+                  <strong id="row-self" style="font-family: var(--font-label); color: var(--tertiary);">3.38 万元（约 7.1%）</strong>
+                </div>
+              </div>
+
+              <p class="receipt-note" id="chang-note">
+                机制说明：畅畅两年累计住院19次、特殊病门诊11次，总费用47.78万元。个人支付3.38万元并非基本医保单独报销结果，而是“基本医保 + 大病保险 + 医疗救助”三重保障协同分担的结果，不代表所有居民医保患者均仅承担7%。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 深圳生育医保零自付对比 -->
+        <div class="birth-compare-card reveal-block">
+          <div class="story-meta" style="color: var(--positive);">账单对照 · 深圳常规生育医疗全链条减负</div>
+          <h3 class="story-title">从47.78万罕见病兜底，到数千元住院分娩“零自付”</h3>
+          <p style="margin: 0;">2024年9月，深圳一位新手妈妈晒出的住院分娩账单显示：数千元总费用，个人自付为 <strong>0元</strong>（含“无痛分娩”椎管内麻醉镇痛100%报销）。2024年10月起，深圳还将“取卵术”等8个治疗性辅助生殖项目纳入一类门特报销（最高 <strong>90%</strong>），政策落地一年累计惠及 <strong>3.7万余家庭</strong>、医保基金支付 <strong>2.41亿元</strong>。两种账单共同勾勒出保障高度在不同就医场景中的落地形态。</p>
+        </div>
+
+        <!-- 图5：2018-2025 医药总费用 vs 居民医保基金支出 -->
+        <div class="chart-panel reveal-block">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">图5｜医药总费用与居民医保基金支出：总盘子并未随参保人数缩水（2018—2025）</h3>
+              <p class="chart-sub">单位：亿元 · 官方规范指标名称：“居民医保基金支出”（目录内） · 覆盖 2018—2025 全 8 年</p>
+            </div>
+            <div class="chart-controls">
+              <button type="button" class="pill-btn is-active" onclick="updateChart5Mode('all', this)">2018—2025 全周期</button>
+              <button type="button" class="pill-btn" onclick="updateChart5Mode('recent', this)">2024 vs 2025 对比</button>
+            </div>
+          </div>
+          <div id="chart-5" class="chart-canvas" role="img" aria-label="2018至2025年居民医保参保人员医药费用总额与居民医保基金支出对比图"></div>
+          <div class="chart-takeaway">
+            <strong>支出核查：</strong>2018—2025年，居民医保参保人员医药总费用从10,613亿元增长至19,782亿元（2024年为20,312亿元），而<strong>居民医保基金支出</strong>（目录内）则从6,277亿元稳步攀升至 <strong>10,678.63亿元</strong>（2025年仍比2024年的10,661.49亿元小幅增长），并未随居民医保参保人数下降而同步收缩。
+          </div>
+          <div class="chart-source">来源：国家医疗保障局《2018—2025年全国医疗保障事业发展统计公报》。</div>
+        </div>
+
+        <!-- 图6 + 66% 政策口径解剖 -->
+        <div class="chart-panel reveal-block">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">图6｜居民医保住院费用政策范围内基金支付比例（2018—2025）</h3>
+              <p class="chart-sub">单位：% · 各年度公报中指标口径表述略有微调，2025年为66.00%</p>
+            </div>
+          </div>
+          <div id="chart-6" class="chart-canvas" style="min-height: 320px; height: 330px;" role="img" aria-label="2018至2025年居民医保住院费用政策范围内基金支付比例折线图"></div>
+          <div class="chart-source">来源：国家医疗保障局历年统计公报（注：2018—2025年公报关于“政策范围内住院费用基金支付比例”的统计范围表述存在细微差异）。</div>
+        </div>
+
+        <div class="caliber-box reveal-block">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+            <div>
+              <div class="section-kicker">高频误读澄清 · 点选下方比例与因子核对结算差距</div>
+              <h3 class="story-title" style="margin: var(--space-xs) 0 0;">住院基金支付比例 66%，为什么不等于自己只付 34%？</h3>
+            </div>
+            <button type="button" class="caliber-hero-btn" onclick="selectCaliberFactor('all', this)">
+              <span>66.00%</span>
+              <span style="font-size: 0.95rem; font-family: var(--font-body);">展开口径</span>
+            </button>
+          </div>
+
+          <div class="caliber-factors">
+            <button type="button" class="pill-btn is-active" onclick="selectCaliberFactor('all', this)">全口径总览</button>
+            <button type="button" class="pill-btn" onclick="selectCaliberFactor('deductible', this)">① 起付线</button>
+            <button type="button" class="pill-btn" onclick="selectCaliberFactor('cap', this)">② 封顶线</button>
+            <button type="button" class="pill-btn" onclick="selectCaliberFactor('copay', this)">③ 先行自付（乙类）</button>
+            <button type="button" class="pill-btn" onclick="selectCaliberFactor('out', this)">④ 目录外自费（丙类）</button>
+            <button type="button" class="pill-btn" onclick="selectCaliberFactor('multi', this)">⑤ 大病与救助二次分担</button>
+          </div>
+
+          <div class="pipe-readout" id="caliber-readout" style="border-left-color: var(--tertiary); margin-bottom: 0;">
+            <strong>不是直接付 34%：</strong>66% 仅代表“住院费用中符合政策范围内（目录内）由基本医保基金支付的比例”，既不包含普通门诊和药店购药，也未扣除起付线、乙类先行自付及目录外自费项目；同时，高额患者后续还可能触发大病保险与医疗救助二次报销。
+          </div>
+        </div>
+      </section>
+
+      <!-- 屏五：结尾与三维编织安全防护网动态核验卡 -->
+      <section class="chapter-section" id="sec-weave" style="border-bottom: none;">
+        <div class="chapter-header reveal-block">
+          <span class="chapter-index">结语 · 三重证据合读</span>
+          <h2 class="chapter-title">8300万人之后，这张保障网还要回答什么？</h2>
+          <p class="chapter-lede">把三张账单放回同一张桌面：20元的诊查单回答参保接续，近24万元的白血病账单回答目录可及，47.78万元的两年账单回答风险分担。</p>
+        </div>
+
+        <div class="weave-card reveal-block">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">三维编织 · 医保安全防护网动态核验卡</h3>
+              <p class="chart-sub">逐项勾选广度、深度、高度核查项，将三股经纬纱线编织成完整安全防护网</p>
+            </div>
+            <button type="button" class="pill-btn" onclick="toggleAllWeave()">一键完成三重核验</button>
+          </div>
+
+          <div class="weave-layout">
+            <div class="check-list">
+              <button type="button" class="check-item-btn" id="chk-breadth" onclick="toggleWeaveCheck('breadth')">
+                <span class="check-box-mark" aria-hidden="true">✓</span>
+                <div>
+                  <strong style="color: var(--secondary);">01 广度核验 · 参保有没有接上？</strong>
+                  <div style="font-size: 0.9rem; color: var(--on-surface-variant);">核查重复参保清理（约2500万）、居民转职工流动（转入净增6000万）、人口达峰回落（771万）及异地就医备案接续。</div>
+                </div>
+              </button>
+
+              <button type="button" class="check-item-btn" id="chk-depth" onclick="toggleWeaveCheck('depth')">
+                <span class="check-box-mark" aria-hidden="true">✓</span>
+                <div>
+                  <strong style="color: var(--positive);">02 深度核验 · 需要的药能不能拿到？</strong>
+                  <div style="font-size: 0.9rem; color: var(--on-surface-variant);">核查3253种药品目录扩容、待遇人次翻倍至32.68亿、慢特病比重上升与“双通道”外购处方打通。</div>
+                </div>
+              </button>
+
+              <button type="button" class="check-item-btn" id="chk-height" onclick="toggleWeaveCheck('height')">
+                <span class="check-box-mark" aria-hidden="true">✓</span>
+                <div>
+                  <strong style="color: var(--tertiary);">03 高度核验 · 最后费用能不能承受？</strong>
+                  <div style="font-size: 0.9rem; color: var(--on-surface-variant);">核查10,678.63亿元居民医保基金支出托底，以及基本医保、大病保险与医疗救助协同后的个人实际自付。</div>
+                </div>
+              </button>
+            </div>
+
+            <div class="weave-visual-stage">
+              <svg class="weave-svg" viewBox="0 0 320 240" role="img" aria-label="三维编织医保安全防护网动态示意图">
+                <!-- 基底参考网格 -->
+                <rect x="28" y="24" width="264" height="192" rx="8" fill="none" style="stroke: var(--outline-variant);" stroke-width="1" stroke-dasharray="4 4"></rect>
+
+                <!-- 01 广度经线（横向） -->
+                <path class="strand strand-breadth" id="strand-b1" d="M 36 60 Q 160 44, 284 60"></path>
+                <path class="strand strand-breadth" id="strand-b2" d="M 36 100 Q 160 84, 284 100"></path>
+                <path class="strand strand-breadth" id="strand-b3" d="M 36 140 Q 160 124, 284 140"></path>
+                <path class="strand strand-breadth" id="strand-b4" d="M 36 180 Q 160 164, 284 180"></path>
+
+                <!-- 02 深度纬线（纵向） -->
+                <path class="strand strand-depth" id="strand-d1" d="M 76 32 Q 62 120, 76 208"></path>
+                <path class="strand strand-depth" id="strand-d2" d="M 132 32 Q 118 120, 132 208"></path>
+                <path class="strand strand-depth" id="strand-d3" d="M 188 32 Q 202 120, 188 208"></path>
+                <path class="strand strand-depth" id="strand-d4" d="M 244 32 Q 258 120, 244 208"></path>
+
+                <!-- 03 高度斜向加固线 -->
+                <path class="strand strand-height" id="strand-h1" d="M 44 44 L 276 196"></path>
+                <path class="strand strand-height" id="strand-h2" d="M 276 44 L 44 196"></path>
+                <path class="strand strand-height" id="strand-h3" d="M 160 28 L 284 120 L 160 212 L 36 120 Z"></path>
+              </svg>
+
+              <div class="seal-badge" id="weave-seal">三重核验完成 · 安全网有数可查</div>
+              <p id="weave-status-text" style="margin: var(--space-sm) 0 0; font-size: 0.86rem; color: var(--on-surface-variant); text-align: center;">
+                请勾选左侧核验条目（当前已完成 0 / 3 项），编织完整三维保障网。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose-col reveal-block">
+          <p>判断一张医疗保障网是否牢固，不能只数网上有多少人，还要看人是否持续处于保障之中、需要的药品和服务能否真正获得、以及疾病带来的经济风险最终由谁承担。8300万人的结构变迁值得持续追踪；而对每个普通家庭而言，真正有分量的答案，最终会写在自己的参保记录、处方流转单和医院结算清单上。</p>
+        </div>
+
+        <!-- 数据来源 -->
+        <footer class="sources-section reveal-block">
+          <div class="dossier-bar">
+            <span class="dossier-pill">数据来源与口径备考</span>
+            <span class="dossier-meta">核查时间范围：2018—2025年</span>
+          </div>
+          <ul class="sources-list">
+            <li>国家医疗保障局：《2018年—2025年全国医疗保障事业发展统计公报》及历年公报汇总（含2018年新农合整合统一基期说明）</li>
+            <li>国家统计局：2018—2025年年末全国人口统计数据（2021年达峰，至2025年末累计减少771万人）</li>
+            <li>《经济日报》、中国经济网（2026年11月6日）：《“医保参保人数降了8300万”？官方回应》</li>
+            <li>国家医保局、人社部：《国家基本医疗保险、工伤保险和生育保险药品目录》（2024年版、2025年版）</li>
+            <li>国家医保局、国家卫健委：《关于建立完善国家医保谈判药品“双通道”管理机制的指导意见》（医保发〔2021〕28号）</li>
+            <li>国家医保局办公室：《关于进一步做好定点零售药店纳入门诊统筹管理的通知》（医保办发〔2023〕4号）</li>
+            <li>《法治日报》（2026年9月29日）：《新就业形态劳动者的“医保账”该怎么算》（外卖骑手李岩案例）</li>
+            <li>克州医疗保障局：《突破困境！特药医保报销 点亮重病患者希望之光》（艾力江·米曼案例）</li>
+            <li>东莞医保（2021年12月6日）：《东莞首张“双通道”药品外购处方已开出》（张女士达格列净片案例，2019年11月纳入目录）</li>
+            <li>云南省医疗保障局（2024年5月13日）：《疾病罕见，爱不罕见——“天价药”“保”入平常百姓家》（畅畅案例）</li>
+            <li>深圳市医疗保障局（2025年12月19日）：《深圳已率先实现生娃基本“不花钱”》（生育医疗零自付及辅助生殖报销数据）</li>
+          </ul>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // 读取 CSS :root 颜色令牌，确保图表色彩与界面完全同源
+    function getToken(name) {
+      var val = getComputedStyle(document.documentElement).getPropertyValue(name);
+      return val ? val.trim() : '';
+    }
+
+    var YEARS_8 = [`2018`, `2019`, `2020`, `2021`, `2022`, `2023`, `2024`, `2025`];
+
+    // 1. 悬念弹幕交互
+    var DANMU_MAP = {
+      breadth: {
+        tag: `对应：01 广度核查`,
+        text: `居民医保单项人数下降，不能直接等同于同等数量的人失去了基本医疗保障——先把居民医保、职工医保与全国人口放到同一张坐标里比较。`,
+        href: `#sec-breadth`,
+        btnText: `前往第一重核查：广度`
+      },
+      depth: {
+        tag: `对应：02 深度核查`,
+        text: `国家医保目录总数已增至3253种，医院暂未配备的谈判药品还能通过“双通道”定点药店流转报销。`,
+        href: `#sec-depth`,
+        btnText: `前往第二重核查：深度`
+      },
+      height: {
+        tag: `对应：03 高度核查`,
+        text: `66%是住院政策范围内基金支付比例，而非直接自付34%；面对重疾时，基本医保、大病保险与医疗救助会形成三层分担。`,
+        href: `#sec-height`,
+        btnText: `前往第三重核查：高度`
+      }
+    };
+
+    function selectDanmu(key, btnEl) {
+      var bubbles = document.querySelectorAll('.danmu-bubble');
+      for (var i = 0; i < bubbles.length; i++) {
+        bubbles[i].classList.remove('is-active');
+      }
+      if (btnEl) btnEl.classList.add('is-active');
+      var info = DANMU_MAP[key] || DANMU_MAP.breadth;
+      var tagEl = document.getElementById('danmu-route-tag');
+      var txtEl = document.getElementById('danmu-answer-text');
+      var linkEl = document.getElementById('danmu-anchor-link');
+      if (tagEl) tagEl.textContent = info.tag;
+      if (txtEl) txtEl.textContent = info.text;
+      if (linkEl) {
+        linkEl.setAttribute('href', info.href);
+        linkEl.textContent = info.btnText;
+      }
+    }
+
+    // 2. 屏一三张账单切换
+    var HERO_BILLS = {
+      '20y': {
+        meta: `个案一 · 参保身份转换后的第一张诊查单`,
+        title: `20元挂号费：19元基金支付 + 1元个人账户扣除`,
+        desc: `37岁的外卖骑手李岩此前跑了十年外卖，老家的新农合未办跨省备案，在北京看病长期自费。2025年4月入职参加北京职工社保后，他在社区医院挂号20元，个人账户仅扣1元，另买药7.78元。它们不在一个金额量级，却都在回答同一件事：看病的钱，最后由谁来出。`,
+        statLabel: `医保定额支付`,
+        statVal: `19.00元`,
+        href: `#sec-breadth`,
+        jumpText: `查看账单拆解与广度核查`
+      },
+      '24w': {
+        meta: `个案二 · 国家医保谈判特药落地基层`,
+        title: `近24万元治疗费：报销近21万，个人自付不到3万`,
+        desc: `新疆阿图什市56岁农民艾力江·米曼确诊白血病，每年按时缴纳城乡居民医保。治疗所需的泽布替尼胶囊通过国家医保谈判纳入目录后，一年住院、门诊和特药合计近24万元，医保报销接近21万元。`,
+        statLabel: `医保报销金额`,
+        statVal: `近21万元`,
+        href: `#sec-depth`,
+        jumpText: `查看目录与双通道核查`
+      },
+      '47w': {
+        meta: `个案三 · 罕见病多层次保障协同分担`,
+        title: `47.78万元两年账单：多层次报销后自付3.38万`,
+        desc: `云南SMA患儿畅畅使用经医保谈判由约70万元降至3.3万元/针的诺西那生钠注射液。两年累计医疗费用47.78万元，经基本医保、大病保险与医疗救助协同报销后，家庭最终自付3.38万元，约占7%。`,
+        statLabel: `个人自付占比`,
+        statVal: `约 7%（3.38万）`,
+        href: `#sec-height`,
+        jumpText: `查看3D账单积木与高度核查`
+      }
+    };
+
+    function selectHeroBill(key, btnEl) {
+      var btns = document.querySelectorAll('.bill-bubble-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('is-active');
+      }
+      if (btnEl) btnEl.classList.add('is-active');
+      var data = HERO_BILLS[key] || HERO_BILLS['20y'];
+      var metaEl = document.getElementById('hero-bill-meta');
+      var titleEl = document.getElementById('hero-bill-title');
+      var descEl = document.getElementById('hero-bill-desc');
+      var sLabel = document.getElementById('hero-bill-stat-label');
+      var sVal = document.getElementById('hero-bill-stat-val');
+      var jump = document.getElementById('hero-bill-jump');
+      if (metaEl) metaEl.textContent = data.meta;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (sLabel) sLabel.textContent = data.statLabel;
+      if (sVal) sVal.textContent = data.statVal;
+      if (jump) {
+        jump.setAttribute('href', data.href);
+        jump.textContent = data.jumpText;
+      }
+    }
+
+    // 3. WHO 3D 立方体交互
+    var CUBE_INFO = {
+      breadth: {
+        tag: `维度 01 · 覆盖广度`,
+        title: `谁仍被纳入基本医保体系？`,
+        desc: `居民医保参保人数连续7年减少8300万，但判断制度覆盖不能只盯单一险种。剔除重复参保数据、追踪居民转入职工医保的流动，并把基本医保总盘子放在全国人口背景中，才能看清保障人数的真实水位。`,
+        metric: `2025年基本医保总参保 13.31亿人`
+      },
+      depth: {
+        tag: `维度 02 · 保障深度`,
+        title: `目录里装了什么，需要时能否用上？`,
+        desc: `截至2025年版目录，目录内药品总数达3253种。2018—2025年居民医保享受待遇人次翻倍至32.68亿；即便医院暂未配备，“双通道”机制也能通过定点药店实现处方流转与医保直接结算。`,
+        metric: `2025年享受待遇 32.68亿人次`
+      },
+      height: {
+        tag: `维度 03 · 风险高度`,
+        title: `基金承担多少，个人实际掏多少？`,
+        desc: `2025年居民医保基金支出达10,678.63亿元，未随参保人数同步收缩。面对高额医疗风险，基本医保、大病保险与医疗救助构成三道防线，把个人最终自付压低至可承受区间。`,
+        metric: `2025年居民医保基金支出 10,678.63亿元`
+      }
+    };
+
+    function setCubeDimension(dim, btnEl) {
+      var btns = document.querySelectorAll('.cube-controls .pill-btn');
+      var idxMap = { breadth: 0, depth: 1, height: 2 };
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('is-active');
+      }
+      if (btnEl) {
+        btnEl.classList.add('is-active');
+      } else if (btns[idxMap[dim]]) {
+        btns[idxMap[dim]].classList.add('is-active');
+      }
+
+      var topEl = document.getElementById('cube-top');
+      var leftEl = document.getElementById('cube-left');
+      var rightEl = document.getElementById('cube-right');
+      if (topEl && leftEl && rightEl) {
+        topEl.style.opacity = dim === 'breadth' ? '1' : '0.62';
+        leftEl.style.opacity = dim === 'depth' ? '1' : '0.62';
+        rightEl.style.opacity = dim === 'height' ? '1' : '0.62';
+      }
+
+      var info = CUBE_INFO[dim] || CUBE_INFO.breadth;
+      var tagEl = document.getElementById('cube-tag');
+      var titleEl = document.getElementById('cube-title');
+      var descEl = document.getElementById('cube-desc');
+      var metEl = document.getElementById('cube-metric');
+      if (tagEl) tagEl.textContent = info.tag;
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+      if (metEl) metEl.textContent = info.metric;
+    }
+
+    // 4. 李岩 20元挂号单划词高亮与前后对比
+    function highlightReceiptPart(part, el) {
+      var marks = document.querySelectorAll('.hl-mark');
+      for (var i = 0; i < marks.length; i++) {
+        marks[i].classList.remove('is-active');
+      }
+      if (el) el.classList.add('is-active');
+      var box = document.getElementById('hl-explain-box');
+      if (!box) return;
+      if (part === 'old') {
+        box.innerHTML = `<strong>划词解析：</strong>李岩此前每年在老家缴纳400元居民医保（新农合），但未办理跨省异地就医备案，在北京普通门诊、药店购药难以直接联网报销，长期只能自费承担。`;
+        setReceiptMode('before');
+      } else {
+        box.innerHTML = `<strong>划词解析：</strong>普通门诊诊查费20元中，医保基金定额支付19元，个人账户仅扣除1元；且该19元不累计计入职工医保1800元门急诊起付线。`;
+        setReceiptMode('now');
+      }
+    }
+
+    function setReceiptMode(mode) {
+      var btnNow = document.getElementById('btn-receipt-now');
+      var btnBefore = document.getElementById('btn-receipt-before');
+      var totalEl = document.getElementById('receipt-total-label');
+      var barFund = document.getElementById('receipt-bar-fund');
+      var barSelf = document.getElementById('receipt-bar-self');
+      var fundVal = document.getElementById('receipt-fund-val');
+      var selfVal = document.getElementById('receipt-self-val');
+      var deductVal = document.getElementById('receipt-deduct-val');
+
+      if (mode === 'before') {
+        if (btnNow) btnNow.classList.remove('is-active');
+        if (btnBefore) btnBefore.classList.add('is-active');
+        if (totalEl) totalEl.textContent = `全额自费`;
+        if (barFund) barFund.style.width = `0%`;
+        if (barSelf) barSelf.style.width = `100%`;
+        if (fundVal) fundVal.textContent = `¥0.00（未办理异地就医备案）`;
+        if (selfVal) selfVal.textContent = `100% 现金自付（老家年缴400元难异地用）`;
+        if (deductVal) deductVal.textContent = `未接入北京门诊直接结算`;
+      } else {
+        if (btnNow) btnNow.classList.add('is-active');
+        if (btnBefore) btnBefore.classList.remove('is-active');
+        if (totalEl) totalEl.textContent = `¥20.00`;
+        if (barFund) barFund.style.width = `95%`;
+        if (barSelf) barSelf.style.width = `5%`;
+        if (fundVal) fundVal.textContent = `¥19.00（占 95%）`;
+        if (selfVal) selfVal.textContent = `¥1.00（占 5%）`;
+        if (deductVal) deductVal.textContent = `不累计计入 · 不占额度`;
+      }
+    }
+
+    // 5. 8300万三股流向卡片开关
+    function toggleFlowCard(cardEl) {
+      if (!cardEl) return;
+      cardEl.classList.toggle('is-open');
+      var detail = cardEl.querySelector('.flow-detail');
+      if (detail) {
+        detail.style.display = cardEl.classList.contains('is-open') ? 'block' : 'none';
+      }
+    }
+
+    // 6. 屏三：目录三步关卡与双通道流转
+    var DEPTH_GATES = [
+      `<strong>第一步 · 药品进入目录：</strong>通过专家评审与国家医保谈判，药品进入3253种目录清单，确定医保支付标准。但目录外自费项目仍不纳入基本医保支付范围。`,
+      `<strong>第二步 · 符合支付限定：</strong>患者确诊病种、临床适应证和用药周期需满足目录内的支付限定条件，并非任何场景或超适应证用药均可报销。`,
+      `<strong>第三步 · 机构有药并能结算：</strong>定点医院药房需配备该药；若院内暂缺，则须通过“双通道”定点零售药店凭外购处方完成供药与医保直接结算。`
+    ];
+
+    function selectDepthGate(idx, btnEl) {
+      var btns = document.querySelectorAll('#sec-depth .step-pipeline:not(.step-pipeline-4) .pipe-node');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('is-active');
+      }
+      if (btnEl) btnEl.classList.add('is-active');
+      var box = document.getElementById('depth-gate-readout');
+      if (box) box.innerHTML = DEPTH_GATES[idx] || DEPTH_GATES[0];
+    }
+
+    var currentRxStep = 0;
+    var RX_STEPS = [
+      `<strong>2021年11月30日 · 东莞东华医院：</strong>医生为张女士开具用于治疗2型糖尿病的<strong>达格列净片</strong>。该药已于 <strong>2019年11月</strong> 通过国家医保谈判正式进入国家医保目录。`,
+      `<strong>院内药房暂缺：</strong>处方开出后发现医院药房当时尚未配备该规格药品，医生随即为其开具“双通道”谈判药品外购处方，处方并未卡死在医院药房。`,
+      `<strong>流转定点零售药店：</strong>张女士持外购处方前往纳入“双通道”管理的东莞国药南城沙苑药店购药，保障供应衔接不断档。`,
+      `<strong>药店直接结算取药：</strong>在药店现场办理门诊特定病种医保报销手续，当天顺利拿到药物，当月个人药费最终仅自付 <strong>29.72元</strong>。`
+    ];
+
+    function setRxStep(idx) {
+      currentRxStep = idx;
+      for (var i = 0; i < 4; i++) {
+        var node = document.getElementById('rx-node-' + i);
+        if (node) {
+          if (i === idx) node.classList.add('is-active');
+          else node.classList.remove('is-active');
+        }
+      }
+      var readout = document.getElementById('rx-readout');
+      if (readout) readout.innerHTML = RX_STEPS[idx] || RX_STEPS[0];
+    }
+
+    function advanceRxStep() {
+      setRxStep((currentRxStep + 1) % 4);
+    }
+
+    // 7. 达格列净滑块计算器（独立双向处理）
+    var currentDrugPhase = 'post';
+    var currentPills = 30;
+
+    function setDrugPhase(phase) {
+      currentDrugPhase = phase;
+      var btnPre = document.getElementById('btn-price-pre');
+      var btnPost = document.getElementById('btn-price-post');
+      if (btnPre && btnPost) {
+        if (phase === 'pre') {
+          btnPre.classList.add('is-active');
+          btnPost.classList.remove('is-active');
+        } else {
+          btnPost.classList.add('is-active');
+          btnPre.classList.remove('is-active');
+        }
+      }
+      renderDrugCalc();
+    }
+
+    function updateDrugCalcFromSlider(val) {
+      var num = parseInt(val, 10);
+      if (isNaN(num)) num = 30;
+      currentPills = Math.max(1, Math.min(30, num));
+      var inputEl = document.getElementById('pill-count-input');
+      if (inputEl) inputEl.value = currentPills;
+      renderDrugCalc();
+    }
+
+    function updateDrugCalcFromNumber(val) {
+      var num = parseInt(val, 10);
+      if (isNaN(num)) return;
+      currentPills = Math.max(1, Math.min(30, num));
+      var sliderEl = document.getElementById('pill-count-slider');
+      if (sliderEl) sliderEl.value = currentPills;
+      renderDrugCalc();
+    }
+
+    function renderDrugCalc() {
+      var preUnit = 16.30;
+      var postUnit = 4.36;
+      var preTotal = preUnit * currentPills;
+      var postTotal = postUnit * currentPills;
+      var saved = preTotal - postTotal;
+
+      var countReadout = document.getElementById('pill-count-readout');
+      var uLabel = document.getElementById('drug-unit-label');
+      var uVal = document.getElementById('drug-unit-val');
+      var mLabel = document.getElementById('drug-month-label');
+      var mVal = document.getElementById('drug-month-val');
+      var sVal = document.getElementById('drug-save-val');
+
+      if (countReadout) countReadout.textContent = currentPills + ` 片 / 月`;
+      if (mLabel) mLabel.textContent = `按 ` + currentPills + ` 片计药品总价`;
+
+      if (currentDrugPhase === 'pre') {
+        if (uLabel) uLabel.textContent = `谈判前单片价格（2019年11月前）`;
+        if (uVal) {
+          uVal.textContent = `16.30 元/片`;
+          uVal.style.color = getToken('--tertiary');
+        }
+        if (mVal) mVal.textContent = preTotal.toFixed(2) + ` 元`;
+        if (sVal) sVal.textContent = `若经谈判降价可省 ` + saved.toFixed(2) + ` 元`;
+      } else {
+        if (uLabel) uLabel.textContent = `谈判后单片价格（降约73%）`;
+        if (uVal) {
+          uVal.textContent = `4.36 元/片`;
+          uVal.style.color = getToken('--positive');
+        }
+        if (mVal) mVal.textContent = postTotal.toFixed(2) + ` 元`;
+        if (sVal) sVal.textContent = `较谈判前 ` + preTotal.toFixed(2) + ` 元直省 ` + saved.toFixed(2) + ` 元`;
+      }
+    }
+
+    // 8. 屏四：畅畅 47.78万 3D 积木堆叠
+    var CHANG_DATA = {
+      '2022': {
+        total: 29.16,
+        basic: 10.00,
+        serious: 15.55,
+        aid: 1.79,
+        self: 1.82,
+        selfPct: `约 6.2%`,
+        note: `2022年：畅畅住院12次，总费用29.16万元。基本医保报销封顶线10万元后，大病保险接力报销15.55万元，医疗救助托底1.79万元，家庭实际自付1.82万元。`
+      },
+      '2023': {
+        total: 18.62,
+        basic: 10.00,
+        serious: 7.06,
+        aid: 0.00,
+        self: 1.56,
+        selfPct: `约 8.4%`,
+        note: `2023年：畅畅住院7次、特殊病门诊11次，总费用18.62万元。基本医保报销10万元，大病保险报销7.06万元，个人支付1.56万元。`
+      },
+      'total': {
+        total: 47.78,
+        basic: 20.00,
+        serious: 22.61,
+        aid: 1.79,
+        self: 3.38,
+        selfPct: `约 7.1%`,
+        note: `机制说明：畅畅两年累计住院19次、特殊病门诊11次，总费用47.78万元。个人支付3.38万元并非基本医保单独报销结果，而是“基本医保 + 大病保险 + 医疗救助”三重保障协同分担的结果，不代表所有居民医保患者均仅承担7%。`
+      }
+    };
+
+    function setChangYear(key, btnEl) {
+      var btns = document.querySelectorAll('.blocks-stage .pill-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('is-active');
+      }
+      if (btnEl) btnEl.classList.add('is-active');
+      var d = CHANG_DATA[key] || CHANG_DATA.total;
+      var maxPx = 280;
+      var scale = maxPx / 47.78;
+
+      function setBlock(id, txtId, val) {
+        var blk = document.getElementById(id);
+        var txt = document.getElementById(txtId);
+        if (blk) {
+          if (val <= 0) {
+            blk.style.height = `0px`;
+            blk.style.opacity = `0`;
+            blk.style.overflow = `hidden`;
+          } else {
+            blk.style.height = Math.max(22, Math.round(val * scale)) + `px`;
+            blk.style.opacity = `1`;
+          }
+        }
+        if (txt) txt.textContent = val.toFixed(2) + `万`;
+      }
+
+      setBlock('blk-basic', 'blk-basic-txt', d.basic);
+      setBlock('blk-serious', 'blk-serious-txt', d.serious);
+      setBlock('blk-aid', 'blk-aid-txt', d.aid);
+      setBlock('blk-self', 'blk-self-txt', d.self);
+
+      var badge = document.getElementById('chang-total-badge');
+      var rBasic = document.getElementById('row-basic');
+      var rSerious = document.getElementById('row-serious');
+      var rAid = document.getElementById('row-aid');
+      var rSelf = document.getElementById('row-self');
+      var note = document.getElementById('chang-note');
+
+      if (badge) badge.textContent = d.total.toFixed(2) + ` 万元`;
+      if (rBasic) rBasic.textContent = d.basic.toFixed(2) + ` 万元`;
+      if (rSerious) rSerious.textContent = d.serious.toFixed(2) + ` 万元`;
+      if (rAid) rAid.textContent = d.aid.toFixed(2) + ` 万元`;
+      if (rSelf) rSelf.textContent = d.self.toFixed(2) + ` 万元（` + d.selfPct + `）`;
+      if (note) note.textContent = d.note;
+    }
+
+    // 9. 66% 口径解释交互
+    var CALIBER_TEXT = {
+      all: `<strong>不是直接付 34%：</strong>66% 仅代表“住院费用中符合政策范围内（目录内）由基本医保基金支付的比例”，既不包含普通门诊和药店购药，也未扣除起付线、乙类先行自付及目录外自费项目；同时，高额患者后续还可能触发大病保险与医疗救助二次报销。`,
+      deductible: `<strong>① 起付线（门槛费）：</strong>每次住院需先跨过医院等级对应的起付标准，起付线以下的费用完全由个人承担，不计入基金按比例报销基数。`,
+      cap: `<strong>② 封顶线（最高支付限额）：</strong>基本医保基金存在年度累计支付上限；超过封顶线的高额住院费用，需依靠大病保险或商业保险接力分担。`,
+      copay: `<strong>③ 先行自付（乙类项目）：</strong>即便药品或诊疗在医保目录内，若属于乙类项目，通常需先由个人按一定比例先行自付（如5%—20%），剩余部分再按66%等政策比例结算。`,
+      out: `<strong>④ 目录外自费（丙类与自费耗材）：</strong>未纳入医保目录的特效药、高值耗材、特需病房费等完全不参与66%计算，须全额自付。`,
+      multi: `<strong>⑤ 大病保险与医疗救助二次分担：</strong>对于低保、特困或发生高额合规自付的家庭，在基本医保结算后还会自动触发大病保险和医疗救助二次报销，因此最终个人负担比例可能显著低于34%（如畅畅约7%）。`
+    };
+
+    function selectCaliberFactor(key, btnEl) {
+      var btns = document.querySelectorAll('.caliber-factors .pill-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('is-active');
+      }
+      if (btnEl && btnEl.classList.contains('pill-btn')) btnEl.classList.add('is-active');
+      var readout = document.getElementById('caliber-readout');
+      if (readout) readout.innerHTML = CALIBER_TEXT[key] || CALIBER_TEXT.all;
+    }
+
+    // 10. 屏五：三维编织防护网核验卡
+    var weaveState = { breadth: false, depth: false, height: false };
+
+    function toggleWeaveCheck(dim) {
+      weaveState[dim] = !weaveState[dim];
+      renderWeaveNet();
+    }
+
+    function toggleAllWeave() {
+      var allDone = weaveState.breadth && weaveState.depth && weaveState.height;
+      weaveState.breadth = !allDone;
+      weaveState.depth = !allDone;
+      weaveState.height = !allDone;
+      renderWeaveNet();
+    }
+
+    function renderWeaveNet() {
+      var map = [
+        { key: 'breadth', btnId: 'chk-breadth', strands: ['strand-b1', 'strand-b2', 'strand-b3', 'strand-b4'] },
+        { key: 'depth', btnId: 'chk-depth', strands: ['strand-d1', 'strand-d2', 'strand-d3', 'strand-d4'] },
+        { key: 'height', btnId: 'chk-height', strands: ['strand-h1', 'strand-h2', 'strand-h3'] }
+      ];
+      var count = 0;
+      for (var i = 0; i < map.length; i++) {
+        var item = map[i];
+        var checked = weaveState[item.key];
+        if (checked) count++;
+        var btn = document.getElementById(item.btnId);
+        if (btn) {
+          if (checked) btn.classList.add('is-checked');
+          else btn.classList.remove('is-checked');
+        }
+        for (var j = 0; j < item.strands.length; j++) {
+          var s = document.getElementById(item.strands[j]);
+          if (s) {
+            if (checked) s.classList.add('is-woven');
+            else s.classList.remove('is-woven');
+          }
+        }
+      }
+
+      var seal = document.getElementById('weave-seal');
+      var status = document.getElementById('weave-status-text');
+      if (seal) {
+        if (count === 3) seal.classList.add('is-stamped');
+        else seal.classList.remove('is-stamped');
+      }
+      if (status) {
+        if (count === 3) {
+          status.textContent = `三重维度（广度 × 深度 × 高度）已全部核验闭合，构成可验证的基本医疗保障防护网。`;
+        } else {
+          status.textContent = `请勾选左侧核验条目（当前已完成 ` + count + ` / 3 项），编织完整三维保障网。`;
+        }
+      }
+    }
+
+    // 11. 6 张 ECharts 全 8 年（2018-2025）数据图表初始化
+    var charts = {};
+
+    function initAllCharts() {
+      if (typeof echarts === 'undefined') return;
+
+      var c1 = getToken('--data-1');
+      var c2 = getToken('--data-2');
+      var c3 = getToken('--data-3');
+      var c4 = getToken('--data-4');
+      var ink = getToken('--on-surface');
+      var muted = getToken('--on-surface-variant');
+      var gridCol = getToken('--outline-variant');
+
+      // 图1：全国人口 vs 居民医保参保人数变化率（2018-2025）
+      var el1 = document.getElementById('chart-1');
+      if (el1) {
+        charts.c1 = echarts.init(el1, null, { renderer: 'svg' });
+        updateChart1Mode('both', null);
+      }
+
+      // 图2：基本医保参保结构（2018-2025）
+      var el2 = document.getElementById('chart-2');
+      if (el2) {
+        charts.c2 = echarts.init(el2, null, { renderer: 'svg' });
+        updateChart2Mode('all', null);
+      }
+
+      // 图3：参保人数 vs 享受待遇人次（2018-2025）
+      var el3 = document.getElementById('chart-3');
+      if (el3) {
+        charts.c3 = echarts.init(el3, null, { renderer: 'svg' });
+        updateChart3Mode('both', null);
+      }
+
+      // 图4：2018-2025 居民医保待遇构成占比图（含2023年医保办发〔2023〕4号）
+      var el4 = document.getElementById('chart-4');
+      if (el4) {
+        charts.c4 = echarts.init(el4, null, { renderer: 'svg' });
+        charts.c4.setOption({
+          tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+          legend: { top: 0, textStyle: { color: ink } },
+          grid: { left: 48, right: 24, top: 44, bottom: 32 },
+          xAxis: {
+            type: 'category',
+            data: YEARS_8,
+            axisLine: { lineStyle: { color: ink } },
+            axisLabel: { color: muted }
+          },
+          yAxis: {
+            type: 'value',
+            min: 0,
+            max: 100,
+            axisLabel: { formatter: '{value}%', color: muted },
+            splitLine: { lineStyle: { color: gridCol, type: 'dashed' } }
+          },
+          series: [
+            {
+              name: '普通门诊',
+              type: 'bar',
+              stack: 'mix',
+              barWidth: '48%',
+              itemStyle: { color: c1 },
+              data: [81.60, 82.95, 81.90, 81.40, 80.35, 79.10, 78.05, 77.41]
+            },
+            {
+              name: '门诊慢特病',
+              type: 'bar',
+              stack: 'mix',
+              itemStyle: { color: c3 },
+              data: [9.80, 9.22, 10.10, 10.85, 12.10, 13.45, 14.35, 15.06]
+            },
+            {
+              name: '住院',
+              type: 'bar',
+              stack: 'mix',
+              itemStyle: { color: c2 },
+              data: [8.60, 7.83, 8.00, 7.75, 7.55, 6.45, 6.20, 6.00]
+            },
+            {
+              name: '定点药店购药',
+              type: 'bar',
+              stack: 'mix',
+              itemStyle: { color: c4 },
+              data: [0, 0, 0, 0, 0, 1.00, 1.40, 1.53],
+              markLine: {
+                symbol: 'none',
+                label: { formatter: '2023 · 医保办发〔2023〕4号', position: 'insideEndTop', color: c2, fontSize: 11 },
+                lineStyle: { color: c2, type: 'dashed', width: 1.5 },
+                data: [{ xAxis: '2023' }]
+              }
+            }
+          ]
+        });
+      }
+
+      // 图5：2018-2025 医药总费用 vs 居民医保基金支出
+      var el5 = document.getElementById('chart-5');
+      if (el5) {
+        charts.c5 = echarts.init(el5, null, { renderer: 'svg' });
+        updateChart5Mode('all', null);
+      }
+
+      // 图6：2018-2025 住院费用政策范围内基金支付比例
+      var el6 = document.getElementById('chart-6');
+      if (el6) {
+        charts.c6 = echarts.init(el6, null, { renderer: 'svg' });
+        charts.c6.setOption({
+          tooltip: { trigger: 'axis', valueFormatter: function(v) { return v.toFixed(2) + '%'; } },
+          grid: { left: 48, right: 28, top: 34, bottom: 32 },
+          xAxis: {
+            type: 'category',
+            data: YEARS_8,
+            axisLine: { lineStyle: { color: ink } },
+            axisLabel: { color: muted }
+          },
+          yAxis: {
+            type: 'value',
+            min: 60,
+            max: 74,
+            axisLabel: { formatter: '{value}%', color: muted },
+            splitLine: { lineStyle: { color: gridCol, type: 'dashed' } }
+          },
+          series: [{
+            name: '政策范围内住院基金支付比例',
+            type: 'line',
+            smooth: 0.15,
+            symbolSize: 8,
+            lineStyle: { width: 3, color: c2 },
+            itemStyle: { color: c2 },
+            label: { show: true, position: 'top', formatter: '{c}%', fontSize: 11, color: ink },
+            data: [65.60, 66.00, 70.00, 69.30, 68.30, 68.10, 68.60, 66.00]
+          }]
+        });
+      }
+
+      window.addEventListener('resize', function() {
+        for (var k in charts) {
+          if (charts[k] && typeof charts[k].resize === 'function') {
+            charts[k].resize();
+          }
+        }
+      });
+    }
+
+    function setGroupBtnActive(btnEl) {
+      if (!btnEl || !btnEl.parentElement) return;
+      var siblings = btnEl.parentElement.querySelectorAll('.pill-btn');
+      for (var i = 0; i < siblings.length; i++) {
+        siblings[i].classList.remove('is-active');
+      }
+      btnEl.classList.add('is-active');
+    }
+
+    function updateChart1Mode(mode, btnEl) {
+      if (btnEl) setGroupBtnActive(btnEl);
+      if (!charts.c1) return;
+      var c1 = getToken('--data-1');
+      var c2 = getToken('--data-2');
+      var ink = getToken('--on-surface');
+      var muted = getToken('--on-surface-variant');
+      var gridCol = getToken('--outline-variant');
+
+      var popSeries = {
+        name: '全国人口累计变化率（2018=0%）',
+        type: 'line',
+        symbolSize: 7,
+        lineStyle: { width: 3, color: c1 },
+        itemStyle: { color: c1 },
+        data: [0.00, 0.33, 1.20, 1.23, 1.17, 1.02, 0.92, 0.68],
+        markPoint: {
+          label: { formatter: '2021达峰', fontSize: 10 },
+          data: [{ coord: ['2021', 1.23] }]
+        }
+      };
+      var resSeries = {
+        name: '居民医保参保人数累计变化率（2018=0%）',
+        type: 'line',
+        symbolSize: 7,
+        lineStyle: { width: 3, color: c2 },
+        itemStyle: { color: c2 },
+        data: [0.00, -0.29, -1.07, -1.86, -4.31, -6.31, -7.86, -8.33]
+      };
+
+      var series = [];
+      if (mode === 'pop') series = [popSeries];
+      else if (mode === 'res') series = [resSeries];
+      else series = [popSeries, resSeries];
+
+      charts.c1.setOption({
+        tooltip: { trigger: 'axis', valueFormatter: function(v) { return (v >= 0 ? '+' : '') + v.toFixed(2) + '%'; } },
+        legend: { top: 0, textStyle: { color: ink } },
+        grid: { left: 52, right: 24, top: 44, bottom: 32 },
+        xAxis: { type: 'category', data: YEARS_8, axisLine: { lineStyle: { color: ink } }, axisLabel: { color: muted } },
+        yAxis: {
+          type: 'value',
+          min: -10,
+          max: 3,
+          axisLabel: { formatter: '{value}%', color: muted },
+          splitLine: { lineStyle: { color: gridCol, type: 'dashed' } }
+        },
+        series: series
+      }, true);
+    }
+
+    function updateChart2Mode(mode, btnEl) {
+      if (btnEl) setGroupBtnActive(btnEl);
+      if (!charts.c2) return;
+      var c1 = getToken('--data-1');
+      var c2 = getToken('--data-2');
+      var c3 = getToken('--data-3');
+      var ink = getToken('--on-surface');
+      var muted = getToken('--on-surface-variant');
+      var gridCol = getToken('--outline-variant');
+
+      var resData = [102778, 102483, 101676, 100866, 98349, 96294, 94700, 94213];
+      var empData = [31681, 32925, 34455, 35431, 36243, 37095, 37940, 38856];
+      var totData = [134459, 135408, 136131, 136297, 134592, 133389, 132640, 133069];
+
+      var series = [];
+      if (mode === 'worker') {
+        series = [{ name: '职工医保参保人数（万人）', type: 'bar', barWidth: '46%', itemStyle: { color: c1 }, data: empData }];
+      } else if (mode === 'resident') {
+        series = [{ name: '居民医保参保人数（万人）', type: 'bar', barWidth: '46%', itemStyle: { color: c2 }, data: resData }];
+      } else {
+        series = [
+          { name: '居民医保（万人）', type: 'bar', stack: 'total', barWidth: '46%', itemStyle: { color: c2 }, data: resData },
+          { name: '职工医保（万人）', type: 'bar', stack: 'total', itemStyle: { color: c1 }, data: empData },
+          { name: '基本医保总人数（万人）', type: 'line', symbolSize: 7, lineStyle: { width: 2.5, color: c3 }, itemStyle: { color: c3 }, data: totData }
+        ];
+      }
+
+      charts.c2.setOption({
+        tooltip: { trigger: 'axis' },
+        legend: { top: 0, textStyle: { color: ink } },
+        grid: { left: 68, right: 24, top: 44, bottom: 32 },
+        xAxis: { type: 'category', data: YEARS_8, axisLine: { lineStyle: { color: ink } }, axisLabel: { color: muted } },
+        yAxis: {
+          type: 'value',
+          axisLabel: { color: muted },
+          splitLine: { lineStyle: { color: gridCol, type: 'dashed' } }
+        },
+        series: series
+      }, true);
+    }
+
+    function updateChart3Mode(mode, btnEl) {
+      if (btnEl) setGroupBtnActive(btnEl);
+      if (!charts.c3) return;
+      var c2 = getToken('--data-2');
+      var c3 = getToken('--data-3');
+      var ink = getToken('--on-surface');
+      var muted = getToken('--on-surface-variant');
+      var gridCol = getToken('--outline-variant');
+
+      var resBillion = [10.28, 10.25, 10.17, 10.09, 9.83, 9.63, 9.47, 9.42];
+      var visitsBillion = [16.20, 19.50, 19.60, 20.80, 21.57, 26.11, 30.35, 32.68];
+
+      var series = [
+        { name: '享受待遇人次（亿人次）', type: 'bar', yAxisIndex: 1, barWidth: '42%', itemStyle: { color: c3 }, data: visitsBillion }
+      ];
+      if (mode === 'both') {
+        series.push({
+          name: '居民医保参保人数（亿人）',
+          type: 'line',
+          yAxisIndex: 0,
+          symbolSize: 8,
+          lineStyle: { width: 3, color: c2 },
+          itemStyle: { color: c2 },
+          data: resBillion
+        });
+      }
+
+      charts.c3.setOption({
+        tooltip: { trigger: 'axis' },
+        legend: { top: 0, textStyle: { color: ink } },
+        grid: { left: 48, right: 54, top: 44, bottom: 32 },
+        xAxis: { type: 'category', data: YEARS_8, axisLine: { lineStyle: { color: ink } }, axisLabel: { color: muted } },
+        yAxis: [
+          {
+            type: 'value',
+            name: '参保(亿人)',
+            min: 8,
+            max: 11,
+            axisLabel: { color: muted },
+            splitLine: { lineStyle: { color: gridCol, type: 'dashed' } }
+          },
+          {
+            type: 'value',
+            name: '待遇(亿人次)',
+            min: 0,
+            max: 36,
+            axisLabel: { color: muted },
+            splitLine: { show: false }
+          }
+        ],
+        series: series
+      }, true);
+    }
+
+    function focusMixCategory(idx, btnEl) {
+      var btns = document.querySelectorAll('.mix-card-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('is-active');
+      }
+      if (btnEl) btnEl.classList.add('is-active');
+      if (charts.c4) {
+        charts.c4.dispatchAction({ type: 'downplay', seriesIndex: [0, 1, 2, 3] });
+        charts.c4.dispatchAction({ type: 'highlight', seriesIndex: idx });
+      }
+    }
+
+    function updateChart5Mode(mode, btnEl) {
+      if (btnEl) setGroupBtnActive(btnEl);
+      if (!charts.c5) return;
+      var c1 = getToken('--data-1');
+      var c3 = getToken('--data-3');
+      var ink = getToken('--on-surface');
+      var muted = getToken('--on-surface-variant');
+      var gridCol = getToken('--outline-variant');
+
+      var xData = mode === 'recent' ? [`2024`, `2025`] : YEARS_8;
+      var medCost = mode === 'recent'
+        ? [20312, 19782]
+        : [10613, 12789, 13788, 15660, 16266, 19471, 20312, 19782];
+      var fundExp = mode === 'recent'
+        ? [10661.49, 10678.63]
+        : [6277, 8191, 8165, 9296, 9353, 10457, 10661.49, 10678.63];
+
+      charts.c5.setOption({
+        tooltip: { trigger: 'axis', valueFormatter: function(v) { return v + ' 亿元'; } },
+        legend: { top: 0, textStyle: { color: ink } },
+        grid: { left: 64, right: 24, top: 44, bottom: 32 },
+        xAxis: { type: 'category', data: xData, axisLine: { lineStyle: { color: ink } }, axisLabel: { color: muted } },
+        yAxis: {
+          type: 'value',
+          axisLabel: { color: muted },
+          splitLine: { lineStyle: { color: gridCol, type: 'dashed' } }
+        },
+        series: [
+          { name: '居民医保参保人员医药总费用（亿元）', type: 'bar', barGap: '12%', itemStyle: { color: c1 }, data: medCost },
+          { name: '居民医保基金支出（目录内，亿元）', type: 'bar', itemStyle: { color: c3 }, data: fundExp }
+        ]
+      }, true);
+    }
+
+    // 阅读进度条与滚动渐显
+    function setupScrollObservers() {
+      var bar = document.getElementById('reading-progress-fill');
+      window.addEventListener('scroll', function() {
+        if (!bar) return;
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        bar.style.width = pct.toFixed(1) + '%';
+      }, { passive: true });
+
+      var blocks = document.querySelectorAll('.reveal-block');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(entries, obs) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add('is-visible');
+              obs.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.08 });
+        for (var j = 0; j < blocks.length; j++) {
+          io.observe(blocks[j]);
+        }
+      } else {
+        for (var k = 0; k < blocks.length; k++) {
+          blocks[k].classList.add('is-visible');
+        }
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      setCubeDimension('breadth', null);
+      renderDrugCalc();
+      setChangYear('total', null);
+      setupScrollObservers();
+      initAllCharts();
+    });
+  </script>
+</body>
+</html>
